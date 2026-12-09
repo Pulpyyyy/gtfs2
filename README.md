@@ -16,7 +16,7 @@ Departure times of your bus, tram, metro, ferry and train networks in Home Assis
 - **[Realtime](https://github.com/Pulpyyyy/gtfs2/wiki/Data-sources#realtime-feeds)**: delays, cancelled trips and skipped stops, vehicle positions and service alerts with their cause and effect; set once per source, downloaded once for all its sensors, read only while its lines run.
 - **[Map files](https://github.com/Pulpyyyy/gtfs2/wiki/Maps-and-files)** for cards: the line drawn with its stops, the vehicles, the full ride of each listed departure, the timetable over three days.
 - **[Actions](https://github.com/Pulpyyyy/gtfs2/wiki/Actions)** to list the departures, the arrivals or the stops of a trip, and to refresh or shrink a source.
-- Translations: English, French, German, Spanish, Portuguese.
+- Translations: English, French, German, Spanish, Portuguese, Italian.
 
 ## The card
 

@@ -1,0 +1,745 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "menu_options": {
+          "source": "Aggiungi una sorgente dati: il file GTFS di una rete di trasporto",
+          "start_end": "Aggiungi un tragitto tra due fermate precise",
+          "local_stops": "Aggiungi tutte le partenze intorno a un luogo, tutte le linee",
+          "source_real_time": "Imposta i feed in tempo reale di una sorgente dati",
+          "source_static_refresh": "Cambia il file degli orari di una sorgente dati e i suoi aggiornamenti",
+          "remove": "Rimuovi una sorgente dati e libera spazio su disco"
+        },
+        "description": "Una **sorgente dati** contiene gli orari di una rete di trasporto. I **sensori** vi attingono: quanti ne vuoi, sulla stessa sorgente.\n\n[documentazione]({docu_menu_options})"
+      },
+      "user_empty": {
+        "menu_options": {
+          "source": "Aggiungi una sorgente dati: il file GTFS di una rete di trasporto"
+        },
+        "description": "Non hai ancora nessuna sorgente dati. Aggiungine prima una: contiene gli orari di una rete di trasporto, e ogni sensore vi attinge.\n\n[documentazione]({docu_menu_options})"
+      },
+      "start_end": {
+        "data": {
+          "file": "Sorgente dati"
+        },
+        "description": "Quale rete di trasporto deve leggere questo sensore?\n\n[documentazione]({docu_select_source})",
+        "data_description": {
+          "file": "Le sorgenti già presenti nella tua cartella `gtfs2`. Aggiungine prima una se l'elenco è vuoto."
+        }
+      },
+      "local_stops": {
+        "data": {
+          "file": "Sorgente dati",
+          "device_tracker_id": "Persona o zona da seguire",
+          "name": "Nome del sensore"
+        },
+        "description": "Tutte le partenze, di tutte le linee, intorno a un luogo.\n\n[documentazione]({docu_local_stops})",
+        "data_description": {
+          "file": "Le sorgenti già presenti nella tua cartella `gtfs2`.",
+          "device_tracker_id": "Le fermate vengono cercate intorno a questa persona o zona, e la seguono quando si sposta.",
+          "name": "Mostrato nella tua plancia, ad esempio `Partenze vicino a casa`."
+        }
+      },
+      "pick_source": {
+        "description": "Le stesse impostazioni del pulsante **Configura** della sorgente.",
+        "data": {
+          "file": "Sorgente dati"
+        }
+      },
+      "real_time": {
+        "description": "Questi feed appartengono all'intera sorgente: ogni sensore che la legge li usa, entro un minuto, senza riavvio. **departures** fornisce ritardi e soppressioni; posizioni dei veicoli e avvisi funzionano anche senza. Svuota un campo per eliminare quel feed, svuotali tutti per togliere il tempo reale da questa sorgente.\n\n[documentazione]({docu_configuring_options})",
+        "data": {
+          "trip_update_url": "Indirizzo del feed delle partenze",
+          "vehicle_position_url": "Indirizzo del feed delle posizioni dei veicoli (facoltativo)",
+          "vehicle_max_age": "Età massima di una posizione di veicolo",
+          "alerts_url": "Indirizzo del feed degli avvisi di servizio (facoltativo)",
+          "needs_api_key": "Serve una chiave API"
+        },
+        "data_description": {
+          "trip_update_url": "Il ritardo reale sul tuo sensore, al posto dell'orario teorico.\n`…/`**`trip-updates`**",
+          "vehicle_position_url": "Dove si trovano i veicoli, per una scheda mappa. Lascia vuoto se non ti serve.\n`…/`**`vehicle-positions`**",
+          "vehicle_max_age": "Minuti dopo i quali un veicolo la cui posizione non è stata aggiornata esce dalla mappa: alcuni feed continuano a pubblicare i veicoli rientrati in deposito. 0 mantiene tutti i veicoli.",
+          "alerts_url": "I messaggi di perturbazione dell'operatore. Lascia vuoto se non ti servono.\n`…/`**`service-alerts`**",
+          "needs_api_key": "Spunta se il fornitore ti ha dato una chiave per leggere questi feed."
+        }
+      },
+      "real_time_key": {
+        "description": "Il fornitore li indica nella sua documentazione.\n\n[documentazione]({docu_configuring_options})",
+        "data": {
+          "api_key": "Chiave API",
+          "api_key_name": "Nome atteso dal fornitore",
+          "api_key_location": "Dove va la chiave",
+          "accept": "Invia anche Accept: application/x-protobuf (vale solo quando la chiave va nell'intestazione)"
+        },
+        "data_description": {
+          "api_key": "La chiave stessa, copiata dal fornitore.",
+          "api_key_name": "Il nome con cui il fornitore si aspetta la chiave, da copiare esattamente, maiuscole comprese. Cambia da un fornitore all'altro: `apikey`, `api_key`, `app_key`, `Authorization`…\n\n- chiave nell'indirizzo: `…?`**`apikey`**`=LA_TUA_CHIAVE`\n- chiave in un'intestazione: **`x-api-key`**`: LA_TUA_CHIAVE`\n- esempio: **`appID`**, nell'indirizzo (`…/TripUpdate/?`**`appID`**`=LA_TUA_CHIAVE`)",
+          "api_key_location": "Nell'indirizzo web, nell'intestazione della richiesta, o come accesso HTTP Basic (il suo nome allora non viene usato).",
+          "accept": "Vale solo quando la chiave va nell'intestazione."
+        }
+      },
+      "static_refresh": {
+        "title": "File degli orari e aggiornamenti",
+        "description": "Da dove proviene il file degli orari di questa sorgente, e cosa fare delle nuove versioni. Ogni aggiornamento, da qui, dall'entità di aggiornamento o dal servizio update_gtfs, usa l'indirizzo e la chiave qui sotto. **Notifica** interroga l'host con una sola piccola richiesta, al ritmo scelto, e segnala quando esiste una nuova versione: sei tu, o un'automazione, a decidere quando installarla. **Installa automaticamente** la installa subito. I sensori continuano a rispondere durante l'installazione; il passaggio ai nuovi dati avviene in un colpo solo.",
+        "data": {
+          "url": "Indirizzo del feed",
+          "needs_api_key": "Serve una chiave API",
+          "static_refresh_mode": "A una nuova versione",
+          "static_check_interval": "Frequenza di controllo"
+        },
+        "data_description": {
+          "url": "Da dove viene scaricato lo zip. Cambialo quando il fornitore sposta o rinumera i suoi indirizzi; il nome e tutto ciò che è costruito dal feed restano.",
+          "needs_api_key": "Spunta se il fornitore ti ha dato una chiave per scaricare il file. Togli la spunta per eliminare una chiave di cui la sorgente non ha più bisogno.",
+          "static_refresh_mode": "**Non fare nulla** non controlla mai: il pulsante di aggiornamento aggiorna comunque la sorgente su richiesta.",
+          "static_check_interval": "In ore: 24 è ogni giorno, 360 è ogni 15 giorni. Il momento esatto viene scelto per te, di notte per i ritmi giornalieri e più lenti, e scaglionato per sorgente così che gli aggiornamenti si distribuiscano."
+        }
+      },
+      "static_refresh_key": {
+        "title": "Chiave del file degli orari",
+        "description": "Il fornitore li indica nella sua documentazione. La chiave già salvata è mostrata: una chiave rinnovata richiede solo di digitare quella nuova.\n\n[documentazione]({docu_extracting})",
+        "data": {
+          "api_key": "Chiave API",
+          "api_key_name": "Nome atteso dal fornitore",
+          "api_key_location": "Dove va la chiave"
+        },
+        "data_description": {
+          "api_key": "La chiave stessa, copiata dal fornitore.",
+          "api_key_name": "Il nome con cui il fornitore si aspetta la chiave, da copiare esattamente, maiuscole comprese. Cambia da un fornitore all'altro: `apikey`, `api_key`, `app_key`, `Authorization`…\n\n- chiave nell'indirizzo: `…?`**`apikey`**`=LA_TUA_CHIAVE`\n- chiave in un'intestazione: **`x-api-key`**`: LA_TUA_CHIAVE`\n- esempio: **`appID`**, nell'indirizzo (`…/TripUpdate/?`**`appID`**`=LA_TUA_CHIAVE`)",
+          "api_key_location": "Nell'indirizzo web, nell'intestazione della richiesta, o come accesso HTTP Basic (il suo nome allora non viene usato)."
+        }
+      },
+      "source": {
+        "menu_options": {
+          "source_url": "Scarica da un indirizzo web",
+          "source_zip": "Usa un file già presente nella cartella gtfs2"
+        },
+        "description": "Da dove devono provenire i dati di trasporto?\n\n[documentazione]({docu_extracting})"
+      },
+      "source_url": {
+        "data": {
+          "url": "Indirizzo web del file GTFS",
+          "file": "Nome con cui salvarlo",
+          "needs_api_key": "Serve una chiave API"
+        },
+        "description": "Home Assistant scarica il file e lo conserva intero: gli orari di una linea vengono importati quando un sensore la segue per la prima volta.\n\n[documentazione]({docu_extracting})",
+        "data_description": {
+          "url": "Lo `.zip` pubblicato dalla rete di trasporto.",
+          "file": "Il nome che scegli per questa sorgente. La identifica in seguito, e dà il nome al file su disco. Lettere, cifre, spazi, trattini e trattini bassi.",
+          "needs_api_key": "Spunta se il fornitore ti ha dato una chiave per scaricare il file."
+        }
+      },
+      "source_key": {
+        "data": {
+          "api_key": "Chiave API",
+          "api_key_name": "Nome atteso dal fornitore",
+          "api_key_location": "Dove va la chiave"
+        },
+        "description": "Il fornitore li indica nella sua documentazione.\n\n[documentazione]({docu_extracting})",
+        "data_description": {
+          "api_key": "La chiave stessa, copiata dal fornitore.",
+          "api_key_name": "Il nome con cui il fornitore si aspetta la chiave, da copiare esattamente, maiuscole comprese. Cambia da un fornitore all'altro: `apikey`, `api_key`, `app_key`, `Authorization`…\n\n- chiave nell'indirizzo: `…?`**`apikey`**`=LA_TUA_CHIAVE`\n- chiave in un'intestazione: **`x-api-key`**`: LA_TUA_CHIAVE`\n- esempio: **`appID`**, nell'indirizzo (`…/TripUpdate/?`**`appID`**`=LA_TUA_CHIAVE`)",
+          "api_key_location": "Nell'indirizzo web, nell'intestazione della richiesta, o come accesso HTTP Basic (il suo nome allora non viene usato)."
+        }
+      },
+      "source_zip": {
+        "data": {
+          "file": "File da usare"
+        },
+        "description": "Il file verrà estratto in un database locale. Una rete grande può richiedere diversi minuti.\n\n[documentazione]({docu_extracting})",
+        "data_description": {
+          "file": "I file `.zip` trovati nella tua cartella `gtfs2`."
+        }
+      },
+      "inner_zip": {
+        "title": "Quale rete",
+        "description": "Questa sorgente contiene {zips} reti, uno ZIP ciascuna. Viene scaricata solo quella che scegli.\n\n[documentazione]({docu_select_source})",
+        "data": {
+          "inner_zip": "Rete"
+        },
+        "data_description": {
+          "inner_zip": "Lo ZIP all'interno della sorgente, con il nome dato dal suo editore."
+        }
+      },
+      "agency": {
+        "data": {
+          "agency": "Operatore"
+        },
+        "description": "La sorgente **{source}** comprende diversi operatori.\n\n[documentazione]({docu_new_route})",
+        "data_description": {
+          "agency": "Scegline uno per accorciare l'elenco delle linee nella schermata successiva, oppure **Tutti gli operatori** per tenere tutte le linee."
+        }
+      },
+      "route": {
+        "data": {
+          "route": "Linea"
+        },
+        "description": "Quale linea deve seguire questo sensore?\n\n[documentazione]({docu_new_route})",
+        "data_description": {
+          "route": "**{routes}** delle **{routes_total}** linee di questa sorgente hanno gli orari caricati. Le linee rimosse da una pulizia restano proposte: sceglierne una la riporta indietro, senza toccare le altre."
+        }
+      },
+      "route_reload": {
+        "title": "La linea {route} non ha orari caricati",
+        "description": "Gli orari di questa linea non sono caricati: non ancora importati, o rimossi per risparmiare spazio. Riportarli indietro significa estrarre il file della rete, il che richiede qualche minuto.\n\nCosta lo stesso che torni una linea o dieci, quindi le altre **{missing}** linee mancanti sono proposte qui sotto.\n\nGli altri tuoi sensori continuano a funzionare, e nulla di ciò che lasci senza spunta viene riportato.\n\n[documentazione]({docu_new_route})",
+        "data": {
+          "also_reload": "Riporta allo stesso tempo"
+        },
+        "data_description": {
+          "also_reload": "Lascia vuoto per riportare solo questa linea."
+        }
+      },
+      "route_reload_only": {
+        "title": "La linea {route} non ha orari caricati",
+        "description": "Gli orari di questa linea non sono caricati: non ancora importati, o rimossi per risparmiare spazio. Riportarli indietro significa estrarre il file della rete, il che richiede qualche minuto.\n\nGli altri tuoi sensori continuano a funzionare per tutto il tempo, e nessun'altra linea viene riportata.\n\n[documentazione]({docu_new_route})"
+      },
+      "stops": {
+        "data": {
+          "origin": "Fermata di partenza"
+        },
+        "description": "Linea **{route}**.\n\nDa dove si parte?\n\n[documentazione]({docu_new_route})",
+        "data_description": {
+          "origin": "Le partenze vengono contate da qui. L'elenco segue il senso di marcia; un numero distingue due banchine con lo stesso nome."
+        }
+      },
+      "sensor": {
+        "data": {
+          "name": "Nome del sensore",
+          "add_return": "Crea anche il tragitto di ritorno"
+        },
+        "data_description": {
+          "name": "Proposto a partire dalla sorgente, dalla linea e dalle due fermate. Mostrato nella tua plancia, e determina l'ID dell'entità: un sensore creato in seguito con un altro nome è una nuova entità, e le schede che puntano a questo andranno aggiornate.",
+          "add_return": "Un secondo sensore per **{return_trip}**, la stessa linea nell'altro senso."
+        },
+        "description": "Il sensore mostrerà le prossime partenze per **{trip}**.\n\n[documentazione]({docu_new_route})"
+      },
+      "stops_train": {
+        "data": {
+          "origin": "Stazione di partenza"
+        },
+        "description": "Linea **{route}**.\n\nIl sensore mostrerà le prossime partenze tra due stazioni, in entrambe le direzioni.\n\n[documentazione]({docu_setup_train})",
+        "data_description": {
+          "origin": "Le stazioni servite da questa linea. Una stazione compare qui una sola volta, anche quando il feed la divide in più fermate. Quando la linea mescola treni e bus, ogni stazione indica quali vi fermano: una fermata bus indicata a parte si sceglie a parte, per un tragitto a sé."
+        }
+      },
+      "destination_train": {
+        "data": {
+          "destination": "Stazione di arrivo"
+        },
+        "description": "Linea **{route}**.\n\nDove termina il tragitto da **{origin}**?\n\n[documentazione]({docu_setup_train})",
+        "data_description": {
+          "destination": "Sono elencate solo le stazioni che una corsa di questa linea raggiunge davvero da lì. Quando la linea mescola treni e bus, ogni stazione indica quali vi arrivano dalla tua partenza."
+        }
+      },
+      "options_train": {
+        "title": "Opzioni del tragitto",
+        "description": "Tragitto **{origin} → {destination}**.\n\nOgni linea spuntata ha un proprio sensore, con le sole stazioni servite dai suoi treni: una linea che non ferma mai alla tua stazione di partenza parte dalla stazione in cui ferma.\n\nUtile durante i lavori, ad esempio, quando alcuni treni partono da una stazione vicina lungo il percorso: spuntala in “Sali o scendi anche a”, e quei treni compaiono nel sensore della loro linea.",
+        "data": {
+          "also_at": "Sali o scendi anche a",
+          "lines": "Linee"
+        },
+        "data_description": {
+          "also_at": "Stazioni lungo il percorso dove puoi anche salire o scendere: una stazione vicina, una coincidenza. Ogni treno compare una sola volta, dalla prima di queste dove puoi salire all'ultima dove puoi scendere; uno che termina in una di queste stazioni, prima del tuo arrivo, viene mantenuto e lo indica.",
+          "lines": "Un sensore per ogni linea spuntata. Togli la spunta alle linee che non prendi."
+        }
+      },
+      "options_stops": {
+        "title": "Fermate del tragitto",
+        "description": "Tragitto **{origin} → {destination}** sulla linea **{route}**.\n\nQui è tutto facoltativo: lascia così per seguire la linea tra queste due fermate.\n\nSpunta una fermata lungo il percorso in “Sali o scendi anche a” quando puoi salire o scendere anche lì: una seconda fermata più vicina a casa, una coincidenza, o una dove il bus ferma mentre la tua è chiusa. Ogni bus compare una sola volta.",
+        "data": {
+          "also_at": "Sali o scendi anche a"
+        },
+        "data_description": {
+          "also_at": "Fermate lungo il percorso dove puoi anche salire o scendere: una seconda fermata più vicina a casa, una coincidenza. Ogni bus compare una sola volta, dalla prima di queste dove puoi salire all'ultima dove puoi scendere; uno che termina in una di queste fermate, prima della tua, viene mantenuto e lo indica."
+        }
+      },
+      "sensors_train": {
+        "title": "Sensori da creare",
+        "description": "Un sensore per ogni linea spuntata:\n\n{sensors}\n\nI loro ritorni, le stesse linee nell'altro senso:\n\n{returns}\n\nOgni sensore prende il nome dalla sua sorgente, dalla sua linea e dalle sue stazioni. Un sensore già presente con quel nome viene lasciato com'è.",
+        "data": {
+          "add_return": "Crea anche i ritorni"
+        },
+        "data_description": {
+          "add_return": "Un secondo sensore per linea, nel senso opposto."
+        }
+      },
+      "sensor_train": {
+        "data": {
+          "name": "Nome del sensore",
+          "add_return": "Crea anche il tragitto di ritorno"
+        },
+        "description": "Il sensore mostrerà le prossime partenze per **{trip}**.",
+        "data_description": {
+          "name": "Proposto a partire dalla sorgente, dalla linea e dalle stazioni, modificalo liberamente.",
+          "add_return": "Un secondo sensore per **{return_trip}**, lo stesso tragitto nell'altro senso."
+        }
+      },
+      "remove": {
+        "data": {
+          "file": "Sorgente dati da rimuovere"
+        },
+        "description": "Elimina la sorgente **e il suo database**. I sensori che la leggono smetteranno di funzionare.\n\n[documentazione]({docu_menu_options})",
+        "data_description": {
+          "file": "Lo `.zip` e il database vengono entrambi rimossi da `gtfs2`."
+        }
+      },
+      "finished": {
+        "title": "Sensore creato",
+        "description": "**{name}** è pronto e comparirà nella tua plancia.\n\nLa maggior parte delle reti richiede qualche tragitto: una linea in ogni senso, o un paio di linee. Aggiungerli ora riutilizza la sorgente appena scelta.\n\n[documentazione]({docu_new_route})",
+        "menu_options": {
+          "same_line": "Un altro tragitto su questa linea",
+          "start_end": "Aggiungi un altro tragitto",
+          "optimise": "Libera spazio su disco",
+          "finish": "Per ora è tutto"
+        }
+      },
+      "optimise": {
+        "title": "Libera spazio su disco",
+        "description": "La sorgente **{file}** occupa **{size}**. La maggior parte sono orari di linee che nessun sensore legge.\n\n**{kept}** linea/e mantenuta/e, **{dropped}** rimossa/e.\n\nRimuoverle e compattare ciò che resta spesso divide la dimensione per dieci o più. Una linea rimossa può sempre essere aggiunta di nuovo in seguito.\n\nRichiede qualche secondo.\n\n[documentazione]({docu_extracting})"
+      },
+      "towards": {
+        "data": {
+          "towards": "Direzione"
+        },
+        "description": "Linea **{route}**.\n\nLe corse da **{origin}** partono in entrambi i sensi: in quale direzione vai?\n\n[documentazione]({docu_new_route})"
+      },
+      "destination": {
+        "data": {
+          "destination": "Fermata di destinazione"
+        },
+        "description": "Linea **{route}**.\n\nDove termina il tragitto da **{origin}**? Sono elencate solo le fermate che una corsa raggiunge davvero da lì, nell'ordine di percorrenza.\n\n[documentazione]({docu_new_route})"
+      },
+      "source_rt": {
+        "description": "Il tempo reale si imposta una sola volta per sorgente: ogni sensore che legge questa sorgente condivide questi feed. Inserisci solo quelli che vuoi: **departures** fornisce ritardi e soppressioni; posizioni dei veicoli e avvisi funzionano anche senza. Puoi anche lasciare tutto vuoto e aggiungere i feed più tardi, dalla voce di questa sorgente nella pagina dell'integrazione.\n\n[documentazione]({docu_configuring_options})",
+        "data": {
+          "trip_update_url": "Indirizzo del feed delle partenze",
+          "vehicle_position_url": "Indirizzo del feed delle posizioni dei veicoli (facoltativo)",
+          "vehicle_max_age": "Età massima di una posizione di veicolo",
+          "alerts_url": "Indirizzo del feed degli avvisi di servizio (facoltativo)",
+          "needs_api_key": "Serve una chiave API"
+        },
+        "data_description": {
+          "trip_update_url": "Il ritardo reale sul tuo sensore, al posto dell'orario teorico.\n`…/`**`trip-updates`**",
+          "vehicle_position_url": "Dove si trovano i veicoli, per una scheda mappa. Lascia vuoto se non ti serve.\n`…/`**`vehicle-positions`**",
+          "vehicle_max_age": "Minuti dopo i quali un veicolo la cui posizione non è stata aggiornata esce dalla mappa: alcuni feed continuano a pubblicare i veicoli rientrati in deposito. 0 mantiene tutti i veicoli.",
+          "alerts_url": "I messaggi di perturbazione dell'operatore. Lascia vuoto se non ti servono.\n`…/`**`service-alerts`**",
+          "needs_api_key": "Spunta se il fornitore ti ha dato una chiave per leggere questi feed."
+        }
+      },
+      "source_rt_key": {
+        "description": "Il fornitore li indica nella sua documentazione.\n\n[documentazione]({docu_configuring_options})",
+        "data": {
+          "api_key": "Chiave API",
+          "api_key_name": "Nome atteso dal fornitore",
+          "api_key_location": "Dove va la chiave",
+          "accept": "Invia anche Accept: application/x-protobuf (vale solo quando la chiave va nell'intestazione)"
+        },
+        "data_description": {
+          "api_key": "La chiave stessa, copiata dal fornitore.",
+          "api_key_name": "Il nome con cui il fornitore si aspetta la chiave, da copiare esattamente, maiuscole comprese. Cambia da un fornitore all'altro: `apikey`, `api_key`, `app_key`, `Authorization`…\n\n- chiave nell'indirizzo: `…?`**`apikey`**`=LA_TUA_CHIAVE`\n- chiave in un'intestazione: **`x-api-key`**`: LA_TUA_CHIAVE`\n- esempio: **`appID`**, nell'indirizzo (`…/TripUpdate/?`**`appID`**`=LA_TUA_CHIAVE`)",
+          "api_key_location": "Nell'indirizzo web, nell'intestazione della richiesta, o come accesso HTTP Basic (il suo nome allora non viene usato).",
+          "accept": "Vale solo quando la chiave va nell'intestazione."
+        }
+      },
+      "extracting": {
+        "title": "In attesa degli orari"
+      },
+      "importing": {
+        "title": "Ripristino delle linee"
+      }
+    },
+    "error": {
+      "local_stops_exists": "Le fermate locali per questo tracker provengono già da questa sorgente.",
+      "return_name_taken": "Un sensore ha già il nome che riceverebbe il tragitto di ritorno: togli la spunta al ritorno, o rinomina prima quel sensore.",
+      "source_exists": "Esiste già una sorgente con questo nome ma con un altro indirizzo: sceglila tra le sorgenti esistenti, o dai a questa un altro nome.",
+      "invalid_source_name": "Solo lettere, cifre, spazi, trattini e trattini bassi: il nome diventa il nome del file della sorgente.",
+      "invalid_source_url": "Questo non è un indirizzo valido (http://, https:// o file://)",
+      "route_not_listed": "Non è una delle linee di questa sorgente: scegline una dall'elenco, digitando parte del suo nome la trovi.",
+      "no_destination": "Nessuna fermata è raggiungibile dall'origine selezionata in questa direzione",
+      "no_data_file": "Impossibile scaricare il file. Controlla l'indirizzo, e che la sorgente sia raggiungibile da Home Assistant. Alcuni fornitori rifiutano i download automatici.",
+      "not_built": "Questa sorgente non ha ancora orari. Aggiornala dalla sua voce nella pagina dell'integrazione per costruirli.",
+      "not_a_feed": "Questo zip non è un feed GTFS: servono routes.txt, trips.txt e stop_times.txt. Controlla che sia il file degli orari e non un altro file dello stesso fornitore.",
+      "no_zip_file": "Problema nella raccolta dati: il file ZIP non è nella cartella corretta",
+      "name_taken": "Un sensore usa già questo nome. Scegline un altro.",
+      "not_created": "Impossibile creare il sensore. Controlla il log, poi prova un nome diverso.",
+      "reload_failed": "Impossibile riportare quella linea. La sorgente dati non è stata toccata; scegli un'altra linea, o riprova.",
+      "import_partial": "Alcune linee non hanno potuto essere riportate: {missing}. Il log spiega perché. Questa sì, quindi puoi proseguire; scegli di nuovo le altre più tardi per riprovare.",
+      "no_line_ticked": "Spunta almeno una linea: ogni linea spuntata ha un proprio sensore.",
+      "no_train_between": "Nessun treno collega queste stazioni sulle linee spuntate: togli la spunta ad alcune linee, o spunta altre stazioni."
+    },
+    "abort": {
+      "already_configured": "Il dispositivo è già configurato",
+      "already_in_progress": "Il flusso di configurazione è già in corso",
+      "files_deleted": "Sorgente dati eliminata, ciò può influire sui tragitti esistenti",
+      "generic_failure": "Errore generale, controlla i log",
+      "no_stops": "Problema nella raccolta dati: probabilmente nessuna fermata per la linea selezionata",
+      "no_zip_in_folder": "Nessun file .zip trovato in {folder}. Metti lì il tuo file zip GTFS, poi ricomincia.",
+      "no_routes_with_trips": "Nessuna linea di questa sorgente dati ha orari caricati. Esegui il servizio update_gtfs per ricaricarla dalla sorgente.",
+      "no_stops_read": "Impossibile leggere le fermate di questa linea. Controlla i log: la sorgente dati potrebbe essere occupata o in ricostruzione.",
+      "optimised": "Spazio su disco liberato. La sorgente ora occupa {size}.",
+      "finished": "Configurazione completata. Puoi aggiungere altri tragitti in qualsiasi momento dalla pagina dell'integrazione.",
+      "no_destination": "Nessuna fermata è raggiungibile dall'origine selezionata in questa direzione",
+      "source_saved": "Le impostazioni della sorgente dati sono salvate.",
+      "no_source_entry": "Questa sorgente dati non ha ancora impostazioni: compaiono dopo il riavvio di Home Assistant."
+    },
+    "progress": {
+      "extracting": "{file} è in scrittura: è in corso un'importazione di linee o un'ottimizzazione di questa sorgente. Il flusso prosegue appena termina; **{size}** finora.",
+      "importing": "**Puoi chiudere questa finestra.**\n\nUna notifica ti avviserà quando avrà finito: il ripristino delle {routes} linea/e di {file} prosegue in background.\n\nRestando qui puoi passare subito alla scelta delle fermate. **{size}** estratti finora; gli altri tuoi sensori continuano a funzionare.\n\nNon riavviare Home Assistant prima di allora, interromperebbe il lavoro."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "description": "Regola la frequenza di aggiornamento di questo sensore e ciò che riporta.\n\n[documentazione]({docu_journey_options})",
+        "data": {
+          "refresh_interval": "Intervallo di aggiornamento dei dati (in minuti)",
+          "offset": "Scarto in minuti",
+          "max_local_stops": "Mantieni al massimo questo numero di fermate, le più vicine",
+          "local_stop_refresh_interval": "Intervallo di aggiornamento dei dati (in minuti)",
+          "timerange": "Ricerca delle partenze future a partire da 'adesso' (in minuti: tra 15 e 120)",
+          "radius": "Raggio di ricerca delle fermate (in metri, tra 50 e 5000)",
+          "also_at": "Sali o scendi anche a"
+        },
+        "data_description": {
+          "refresh_interval": "Ogni quanto vengono riletti gli orari, in minuti.",
+          "local_stop_refresh_interval": "Ogni quanto vengono rilette le fermate vicine, in minuti.",
+          "offset": "Nascondi le partenze che non riusciresti a prendere: il tempo a piedi fino alla fermata, in minuti.",
+          "timerange": "Fin dove cercare le partenze nel futuro, in minuti.",
+          "radius": "Fino a che distanza intorno alla persona o alla zona cercare le fermate, in metri.",
+          "max_local_stops": "Quando il raggio contiene più fermate di così, solo le più vicine hanno un sensore e vengono lette. Ogni fermata in più è un sensore in più, e una lettura più lunga.",
+          "also_at": "Stazioni o fermate lungo il percorso dove puoi anche salire o scendere: una vicina, una coincidenza. Ogni corsa compare una sola volta, dalla prima di queste dove puoi salire all'ultima dove puoi scendere; una che termina lì, prima del tuo arrivo, viene mantenuta e lo indica."
+        },
+        "sections": {
+          "advanced": {
+            "name": "Seguire la persona",
+            "data": {
+              "follow_up_to": "Segui gli spostamenti fino a questa velocità (km/h)",
+              "away_for": "Minuti di lontananza prima di rileggere le fermate",
+              "readings_away": "Letture che una fermata può mancare prima che il suo sensore venga rimosso"
+            },
+            "data_description": {
+              "follow_up_to": "Le fermate vengono rilette appena la persona si è spostata, purché non vada più veloce di così: una passeggiata, non un viaggio in cui le fermate scorrono via. 0 per leggerle solo all'intervallo di aggiornamento.",
+              "away_for": "Quanto a lungo la persona deve restare a più di metà raggio dal punto in cui le fermate sono state lette l'ultima volta prima che vengano rilette. Abbastanza per ignorare un telefono che salta via e torna.",
+              "readings_away": "Una fermata non più nei paraggi perde il suo sensore dopo che questo numero di letture consecutive l'ha mancata. 2 ignora un telefono che salta via e torna; 1 la rimuove alla prima."
+            }
+          }
+        }
+      },
+      "source_menu": {
+        "title": "Sorgente dati",
+        "description": "Tutto ciò che appartiene a questa sorgente, condiviso da ogni sensore che la legge: i suoi feed in tempo reale, e il suo file degli orari con la sua provenienza e cosa fare delle nuove versioni.",
+        "menu_options": {
+          "real_time": "Feed in tempo reale",
+          "static_refresh": "File degli orari e aggiornamenti"
+        }
+      },
+      "real_time": {
+        "description": "Questi feed appartengono all'intera sorgente: ogni sensore che la legge li usa, entro un minuto, senza riavvio. **departures** fornisce ritardi e soppressioni; posizioni dei veicoli e avvisi funzionano anche senza. Svuota un campo per eliminare quel feed, svuotali tutti per togliere il tempo reale da questa sorgente.\n\n[documentazione]({docu_configuring_options})",
+        "data": {
+          "trip_update_url": "Indirizzo del feed delle partenze",
+          "vehicle_position_url": "Indirizzo del feed delle posizioni dei veicoli (facoltativo)",
+          "vehicle_max_age": "Età massima di una posizione di veicolo",
+          "alerts_url": "Indirizzo del feed degli avvisi di servizio (facoltativo)",
+          "needs_api_key": "Serve una chiave API"
+        },
+        "data_description": {
+          "trip_update_url": "Il ritardo reale sul tuo sensore, al posto dell'orario teorico.\n`…/`**`trip-updates`**",
+          "vehicle_position_url": "Dove si trovano i veicoli, per una scheda mappa. Lascia vuoto se non ti serve.\n`…/`**`vehicle-positions`**",
+          "vehicle_max_age": "Minuti dopo i quali un veicolo la cui posizione non è stata aggiornata esce dalla mappa: alcuni feed continuano a pubblicare i veicoli rientrati in deposito. 0 mantiene tutti i veicoli.",
+          "alerts_url": "I messaggi di perturbazione dell'operatore. Lascia vuoto se non ti servono.\n`…/`**`service-alerts`**",
+          "needs_api_key": "Spunta se il fornitore ti ha dato una chiave per leggere questi feed."
+        }
+      },
+      "real_time_key": {
+        "description": "Il fornitore li indica nella sua documentazione.\n\n[documentazione]({docu_configuring_options})",
+        "data": {
+          "api_key": "Chiave API",
+          "api_key_name": "Nome atteso dal fornitore",
+          "api_key_location": "Dove va la chiave",
+          "accept": "Invia anche Accept: application/x-protobuf (vale solo quando la chiave va nell'intestazione)"
+        },
+        "data_description": {
+          "api_key": "La chiave stessa, copiata dal fornitore.",
+          "api_key_name": "Il nome con cui il fornitore si aspetta la chiave, da copiare esattamente, maiuscole comprese. Cambia da un fornitore all'altro: `apikey`, `api_key`, `app_key`, `Authorization`…\n\n- chiave nell'indirizzo: `…?`**`apikey`**`=LA_TUA_CHIAVE`\n- chiave in un'intestazione: **`x-api-key`**`: LA_TUA_CHIAVE`\n- esempio: **`appID`**, nell'indirizzo (`…/TripUpdate/?`**`appID`**`=LA_TUA_CHIAVE`)",
+          "api_key_location": "Nell'indirizzo web, nell'intestazione della richiesta, o come accesso HTTP Basic (il suo nome allora non viene usato).",
+          "accept": "Vale solo quando la chiave va nell'intestazione."
+        }
+      },
+      "static_refresh": {
+        "title": "File degli orari e aggiornamenti",
+        "description": "Da dove proviene il file degli orari di questa sorgente, e cosa fare delle nuove versioni. Ogni aggiornamento, da qui, dall'entità di aggiornamento o dal servizio update_gtfs, usa l'indirizzo e la chiave qui sotto. **Notifica** interroga l'host con una sola piccola richiesta, al ritmo scelto, e segnala quando esiste una nuova versione: sei tu, o un'automazione, a decidere quando installarla. **Installa automaticamente** la installa subito. I sensori continuano a rispondere durante l'installazione; il passaggio ai nuovi dati avviene in un colpo solo.",
+        "data": {
+          "url": "Indirizzo del feed",
+          "needs_api_key": "Serve una chiave API",
+          "static_refresh_mode": "A una nuova versione",
+          "static_check_interval": "Frequenza di controllo"
+        },
+        "data_description": {
+          "url": "Da dove viene scaricato lo zip. Cambialo quando il fornitore sposta o rinumera i suoi indirizzi; il nome e tutto ciò che è costruito dal feed restano.",
+          "needs_api_key": "Spunta se il fornitore ti ha dato una chiave per scaricare il file. Togli la spunta per eliminare una chiave di cui la sorgente non ha più bisogno.",
+          "static_refresh_mode": "**Non fare nulla** non controlla mai: il pulsante di aggiornamento aggiorna comunque la sorgente su richiesta.",
+          "static_check_interval": "In ore: 24 è ogni giorno, 360 è ogni 15 giorni. Il momento esatto viene scelto per te, di notte per i ritmi giornalieri e più lenti, e scaglionato per sorgente così che gli aggiornamenti si distribuiscano."
+        }
+      },
+      "static_refresh_key": {
+        "title": "Chiave del file degli orari",
+        "description": "Il fornitore li indica nella sua documentazione. La chiave già salvata è mostrata: una chiave rinnovata richiede solo di digitare quella nuova.\n\n[documentazione]({docu_extracting})",
+        "data": {
+          "api_key": "Chiave API",
+          "api_key_name": "Nome atteso dal fornitore",
+          "api_key_location": "Dove va la chiave"
+        },
+        "data_description": {
+          "api_key": "La chiave stessa, copiata dal fornitore.",
+          "api_key_name": "Il nome con cui il fornitore si aspetta la chiave, da copiare esattamente, maiuscole comprese. Cambia da un fornitore all'altro: `apikey`, `api_key`, `app_key`, `Authorization`…\n\n- chiave nell'indirizzo: `…?`**`apikey`**`=LA_TUA_CHIAVE`\n- chiave in un'intestazione: **`x-api-key`**`: LA_TUA_CHIAVE`\n- esempio: **`appID`**, nell'indirizzo (`…/TripUpdate/?`**`appID`**`=LA_TUA_CHIAVE`)",
+          "api_key_location": "Nell'indirizzo web, nell'intestazione della richiesta, o come accesso HTTP Basic (il suo nome allora non viene usato)."
+        }
+      }
+    },
+    "error": {
+      "invalid_source_url": "Questo non è un indirizzo valido (http://, https:// o file://)",
+      "no_train_between": "Nessun treno di questo tragitto collega queste stazioni: spunta altre stazioni."
+    }
+  },
+  "selector": {
+    "api_key_location": {
+      "options": {
+        "not_applicable": "Nessuna chiave necessaria (la maggior parte delle sorgenti)",
+        "header": "Nell'intestazione della richiesta",
+        "query_string": "Nell'indirizzo web",
+        "basic": "Come accesso HTTP Basic (la chiave viene codificata per te)"
+      }
+    },
+    "rt_type": {
+      "options": {
+        "trip_data": "Aggiornamenti delle corse",
+        "vehicle_positions": "Posizioni dei veicoli",
+        "alerts": "Avvisi di servizio"
+      }
+    },
+    "static_refresh_mode": {
+      "options": {
+        "off": "Non fare nulla",
+        "notify": "Notifica, installa su richiesta",
+        "auto": "Installa automaticamente"
+      }
+    }
+  },
+  "services": {
+    "update_gtfs": {
+      "name": "Aggiorna/crea una sorgente dati GTFS2",
+      "description": "Aggiorna una sorgente dati dal suo feed, o ne crea una. Una sorgente dati esistente viene aggiornata dal proprio indirizzo e dalla propria chiave, quelli mostrati dalla sua schermata di configurazione: qui serve solo il suo nome. I campi indirizzo e chiave vengono letti per creare una sorgente dati che non esiste ancora.",
+      "fields": {
+        "file": {
+          "name": "Nome del servizio di trasporto, senza .zip",
+          "description": "La sorgente dati da aggiornare. Un nome esistente viene aggiornato sul posto; un nome nuovo crea una sorgente dati dai campi qui sotto"
+        },
+        "url": {
+          "name": "URL",
+          "description": "L'indirizzo del feed, http://, https:// o file://. Crea una sorgente dati che non esiste ancora; se omesso, si usa lo zip con quel nome nella cartella gtfs2. Per una esistente, il suo feed viene scaricato da questo indirizzo per questa sola volta, e la sorgente dati mantiene il proprio: ad esempio lo zip già presente nella cartella mentre l'host è irraggiungibile"
+        },
+        "clean_feed_info": {
+          "name": "Rimuovi feed-info",
+          "description": "Rimuove feed_info.txt dallo zip (da usare se il contenuto del file è errato)"
+        },
+        "api_key": {
+          "name": "Chiave API",
+          "description": "Solo se il fornitore ne richiede una: letta per creare una sorgente dati, e inviata con un indirizzo fornito per una esistente, mai con quello proprio della sorgente dati"
+        },
+        "api_key_name": {
+          "name": "Nome del parametro",
+          "description": "La parola che il fornitore si aspetta prima della chiave, ad esempio apikey"
+        },
+        "api_key_location": {
+          "name": "Dove va la chiave",
+          "description": "Nell'indirizzo web, o nell'intestazione della richiesta"
+        },
+        "check_source_dates": {
+          "name": "Rifiuta un file senza date correnti",
+          "description": "Sperimentale: rifiuta un nuovo file le cui date sono tutte nel futuro"
+        }
+      }
+    },
+    "update_gtfs_rt_local": {
+      "name": "Raccoglie i dati GTFS Realtime",
+      "description": "Utilizzabile per corse, posizione dei veicoli o avvisi",
+      "fields": {
+        "file": {
+          "name": "Sorgente dati",
+          "description": "Il nome della sorgente statica a cui appartengono questi feed in tempo reale"
+        },
+        "url": {
+          "name": "Indirizzo del feed in tempo reale",
+          "description": "Indirizzo completo del feed in tempo reale"
+        },
+        "api_key": {
+          "name": "Chiave API",
+          "description": "Solo se il fornitore ne richiede una"
+        },
+        "api_key_name": {
+          "name": "Nome del parametro",
+          "description": "La parola che il fornitore si aspetta prima della chiave, ad esempio apikey o x-api-key"
+        },
+        "api_key_location": {
+          "name": "Dove va la chiave",
+          "description": "Nell'indirizzo web, o nell'intestazione della richiesta"
+        },
+        "accept": {
+          "name": "Invia Accept: application/x-protobuf",
+          "description": "Solo se il fornitore lo richiede"
+        },
+        "rt_type": {
+          "name": "Tipo di dati in tempo reale",
+          "description": "Partenze, posizioni dei veicoli o avvisi di servizio"
+        },
+        "entity_for_siri": {
+          "name": "Linea SIRI",
+          "description": "Sperimentale, solo feed SIRI: scegli la voce da leggere"
+        },
+        "debug_output": {
+          "name": "Scrivi una copia leggibile",
+          "description": "Salva il feed decodificato in un file locale, per la risoluzione dei problemi"
+        }
+      }
+    },
+    "update_gtfs_local_stops": {
+      "name": "Aggiorna le fermate locali GTFS",
+      "description": "Rilegge subito le fermate intorno a una persona o zona. I sensori seguono da soli una persona che si sposta: questo serve per una lettura senza attendere.",
+      "fields": {
+        "entity_id": {
+          "name": "Entità collegata alle fermate locali",
+          "description": "L'entità per cui hai configurato le fermate locali"
+        }
+      }
+    },
+    "extract_departures": {
+      "name": "Estrai le partenze",
+      "description": "Estrae tutte le prossime partenze della tua entità fino alla fine di domani, la prima successiva (next) e l'ultimo giorno di servizio del feed (until)",
+      "fields": {
+        "config_entry": {
+          "name": "Tragitto da cui estrarre",
+          "description": "Seleziona la tua configurazione partenza/arrivo"
+        },
+        "from_time": {
+          "name": "L'ora dopo la quale vengono raccolte le partenze",
+          "description": "L'ora dopo la quale vuoi ricevere le corse. \n Se lasciato vuoto, vengono estratte tutte le corse future di oggi/domani. \n In yaml deve essere nel formato 24 ore"
+        }
+      }
+    },
+    "extract_arrivals": {
+      "name": "Estrai gli arrivi",
+      "description": "Estrae gli arrivi alla destinazione della tua entità di ogni corsa ancora da partire fino alla fine di domani, la prima successiva (next) e l'ultimo giorno di servizio del feed (until)",
+      "fields": {
+        "config_entry": {
+          "name": "Tragitto da cui estrarre",
+          "description": "Seleziona la tua configurazione partenza/arrivo"
+        },
+        "from_time": {
+          "name": "L'ora dopo la quale vengono raccolti gli arrivi",
+          "description": "L'ora dopo la quale vuoi ricevere le corse. \n Se lasciato vuoto, vengono estratte tutte le corse future di oggi/domani. \n In yaml deve essere nel formato 24 ore"
+        }
+      }
+    },
+    "extract_trip_stops": {
+      "name": "Estrai le fermate di una corsa",
+      "description": "Restituisce le fermate, in ordine, della corsa che un sensore sta seguendo.",
+      "fields": {
+        "entity_id": {
+          "name": "Sensore",
+          "description": "Il sensore partenza/arrivo da cui leggere la corsa attuale"
+        }
+      }
+    },
+    "prune_datasource": {
+      "name": "Riduci una sorgente dati alle linee in uso",
+      "description": "Rimuove gli orari delle linee che nessun sensore legge, poi recupera lo spazio. Le linee restano elencate, quindi il flusso di configurazione le mostra ancora tutte. Un aggiornamento della sorgente (update_gtfs, il suo pulsante o la sua entità di aggiornamento) la ricostruisce dal feed con le linee lette dai sensori.",
+      "fields": {
+        "file": {
+          "name": "Sorgente dati",
+          "description": "Le sorgenti da ridurre, scelte come dispositivi; da yaml funzionano ancora i semplici nomi delle sorgenti dati. Lascia vuoto per ridurre tutte le sorgenti note; una di cui un sensore treno o fermate locali ha bisogno per intero viene saltata e lo indica nella risposta."
+        },
+        "dry_run": {
+          "name": "Prova a vuoto",
+          "description": "Riporta ciò che verrebbe rimosso, senza modificare nulla"
+        }
+      }
+    },
+    "intern_datasource": {
+      "name": "Compatta una sorgente dati",
+      "description": "Sostituisce gli identificatori lunghi ripetuti su ogni riga con chiavi brevi. Eseguilo dopo la riduzione. I sensori leggono il database allo stesso modo, e ogni aggiornamento della sorgente lo compatta di nuovo.",
+      "fields": {
+        "file": {
+          "name": "Sorgente dati",
+          "description": "Le sorgenti da compattare, scelte come dispositivi; da yaml funzionano ancora i semplici nomi delle sorgenti dati. Lascia vuoto per compattare tutte le sorgenti note."
+        },
+        "dry_run": {
+          "name": "Prova a vuoto",
+          "description": "Riporta ciò che cambierebbe, senza modificare nulla"
+        }
+      }
+    }
+  },
+  "common": {
+    "mode_train": "treno",
+    "mode_coach": "bus",
+    "import_done_title": "GTFS: {file} aggiornato",
+    "import_done": "Riportate in {file}: {lines}.\n\nImpostazioni > Dispositivi e servizi > GTFS2 > Aggiungi voce, poi **Aggiungi un tragitto tra due fermate precise** per proseguire.",
+    "import_failed_title": "GTFS: {file} non è stato modificato",
+    "import_failed": "Impossibile riportare le linee in {file}.\n\nNon è stato modificato nulla. Impostazioni > Dispositivi e servizi > GTFS2 > Aggiungi voce per riprovare.",
+    "import_partial_title": "GTFS: {file} aggiornato in parte",
+    "import_partial": "Riportate in {file}: {lines}.\n\nNon riportate: **{missing}**. L'importazione si è fermata alla prima linea non riuscita; il log spiega perché. Impostazioni > Dispositivi e servizi > GTFS2 > Aggiungi voce, poi **Aggiungi un tragitto tra due fermate precise** su una di queste linee per riprovare.",
+    "line_mode_tram": "tram",
+    "line_mode_metro": "metropolitana",
+    "line_mode_train": "treno",
+    "line_mode_bus": "autobus",
+    "line_mode_coach": "pullman",
+    "line_mode_ferry": "traghetto",
+    "line_mode_cable_tram": "tram a fune",
+    "line_mode_aerial_lift": "funivia",
+    "line_mode_funicular": "funicolare",
+    "line_mode_trolleybus": "filobus",
+    "line_mode_monorail": "monorotaia",
+    "agency_all": "Tutti gli operatori",
+    "trains_stations_first": "Treni: scegli le stazioni, poi le linee"
+  },
+  "issues": {
+    "source_unused": {
+      "title": "GTFS: {file} non alimenta più nessun sensore",
+      "description": "L'ultimo sensore di **{file}** è stato rimosso (linea **{line}**). I suoi orari e il suo zip restano su disco finché non rimuovi la sorgente: nella pagina dell'integrazione, aggiungi una voce e scegli \"Rimuovi una sorgente dati e libera spazio su disco\". Aggiungere un sensore su {file} la usa di nuovo."
+    },
+    "refresh_failed": {
+      "title": "GTFS: {file} non è stato aggiornato",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "GTFS: {file} non è stato aggiornato",
+            "description": "L'aggiornamento di {file} non è andato a buon fine. Gli orari attuali restano in uso e i sensori continuano a funzionare con essi.\n\nIl log spiega perché. Il prossimo controllo riproverà.\n\nInvia per tentare subito l'aggiornamento."
+          }
+        },
+        "abort": {
+          "source_gone": "Questa sorgente non esiste più."
+        }
+      }
+    },
+    "lines_missing": {
+      "title": "GTFS: {file} non è stato aggiornato",
+      "description": "La nuova versione di {file} non contiene più alcuna corsa per **{lines}**. Gli orari attuali restano in uso e i sensori continuano a funzionare con essi.\n\nSe l'operatore ha rinumerato la linea, ricrea il suo sensore sulla nuova linea; se la linea non esiste più, rimuovi il suo sensore. Il prossimo aggiornamento andrà allora a buon fine. Se sono elencate tutte le linee, probabilmente è il file stesso a essere danneggiato."
+    },
+    "line_orphaned": {
+      "title": "GTFS: {file} conserva una linea che nessuno legge",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "GTFS: {file} conserva una linea che nessuno legge",
+            "description": "L'ultimo sensore che leggeva la linea **{line}** è stato rimosso, ma i suoi orari sono ancora in {file}.\n\nInvia per eliminare gli orari di questa linea da {file}; le altre linee restano. Conservarli costa solo spazio su disco, e aggiungere un sensore sulla linea li usa di nuovo."
+          }
+        },
+        "abort": {
+          "whole_feed_in_use": "Un sensore treno o fermate locali legge questa sorgente per intero: non viene rimosso nulla.",
+          "line_read_again": "Un sensore legge di nuovo questa linea: resta.",
+          "refresh_running": "La sorgente è in aggiornamento proprio ora: riprova quando avrà finito.",
+          "last_line": "È l'ultima linea della sorgente: rimuovi invece la sorgente."
+        }
+      }
+    }
+  }
+}
